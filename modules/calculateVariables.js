@@ -7,11 +7,22 @@ const config = require("../config.json");
  */
 const calculateVariables = (data) => {
   const errors = [];
-  const weight = data.weight;
+  const actualWeight = data.weight;
+
+  const ageInMonths = Math.min(
+    Math.round(data.patientAge * 12),
+    228 );
+
+const calculationWeightCap =
+  config.calculationWeightLimits[data.patientSex][ageInMonths];
+
+const Weight =
+  Math.min(actualWeight, calculationWeightCap);
+
 
   /**
    * Utility function: converts a volume into a rate per unit time.
-   * @param {number} volume - The total volume.
+   * @param {number} volume - The git puttotal volume.
    * @param {number} unitTime - The time period over which the volume is administered.
    * @returns {number} - The rate of volume per unit time.
    */
