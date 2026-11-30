@@ -109,7 +109,11 @@ const Weight =
   const calculateBolusVolume = () => {
     const weight = data.weight;
     const mlsPerKg = config.mlsPerKg.bolus;
-    const cap = config.caps.bolus;
+   const cap = data.shockPresent
+    ? 500
+    : 1000;
+
+
 
     // Calculate the uncapped bolus volume based on mL/kg.
     const uncapped = weight * mlsPerKg;
